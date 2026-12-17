@@ -18,7 +18,28 @@ Follow the place's `ServerStorage.Studkit.PlaceConfig` conventions first. When s
 When multiple developers (and their AIs) collaborate inside the same Studio place without Rojo:
 
 - **One module per system under `ServerStorage.Studkit.Manifest`:** Store each feature or screen in its own `ModuleScript` (`ServerStorage.Studkit.Manifest.Inventory`, `ServerStorage.Studkit.Manifest.ShopUI`) instead of one monolithic `Manifest` file. That prevents teammates finishing different features from overwriting each other's manifest entries.
-  - Standard fields per module: `system`, `owner`, `status` (`"in_progress" | "verified" | "needs-retest"`), `updatedAt`, `summary`, `paths`, `seams`.
+  - Standard fields per module: `system`, `owner`, `status` (`"in_progress" | "verified" | "needs-retest"`), `updatedAt`, `summary`, `paths`, `seams`, and `changes` (newest-first list capped at the latest **5** entries so files stay compact).
+  - Canonical `Manifest.<System>` shape:
+    ```lua
+    return {
+    	system = "Inventory",
+    	owner = "DevName",
+    	status = "verified",
+    	updatedAt = "2026-12-17T14:10:00+08:00",
+    	summary = "Server-authoritative item equip and stacking.",
+    	paths = { "ServerScriptService.Systems.InventoryService", "ReplicatedStorage.Remotes.EquipItem" },
+    	seams = { remotes = { "ReplicatedStorage.Remotes.EquipItem" } },
+    	changes = {
+    		{
+    			author = "DevName",
+    			date = "2026-12-17T14:10:00+08:00",
+    			note = "Added stack limit validation and spoofed-remote test",
+    			touched = { "ServerScriptService.Systems.InventoryService" },
+    		},
+    	},
+    }
+    ```
+  - Author identification: Read the developer's handle from `PlaceConfig`, Studio context, or ask once per session; never invent a teammate's name.
   - Backward compatibility: If a place only has a legacy single `ModuleScript` at `ServerStorage.Studkit.Manifest`, read it cleanly and only split when migrating via `studkit-init`.
 - **Conflict guard:** If another developer's manifest shows `status = "in_progress"` on a system or shared seam you need to touch, warn the user and confirm before editing.
 - **Trust live `script_read` over summaries:** Teammates may edit scripts manually without `studkit`. Always call `script_read` on the live script right before `multi_edit`.

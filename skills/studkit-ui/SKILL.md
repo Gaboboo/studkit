@@ -32,7 +32,7 @@ Build or patch Roblox UI directly inside `StarterGui` with strict visual fidelit
 2. **Wire interactions & verify responsiveness:** Connect client UI controllers and interruptible `TweenService` hover/press states in `StarterPlayerScripts` (`multi_edit`), supporting mouse/keyboard, touch, and gamepad (`UserInputService.PreferredInput`).
 3. Run `rbx-device-simulator-lua` across desktop and phone viewports to verify zero clipping, zero TopBar overlap, and readable touch targets.
 4. Run a batched `start_stop_play` check clicking real buttons via `user_mouse_input` (`instance_path: "LocalPlayer.PlayerGui..."`), verifying `empty`, `populated`, `overflow`, and `get_console_output` with zero errors. Return Studio to `Edit` mode.
-5. Update only this screen's own `ServerStorage.Studkit.Manifest.<Screen>` module (`system`, `owner`, `status = "verified"`, `updatedAt`, `summary`, `paths`, `seams`).
+5. Update only this screen's own `ServerStorage.Studkit.Manifest.<Screen>` module (`system`, `owner`, `status = "verified"`, `updatedAt`, `summary`, `paths`, `seams`), prepending `{ author, date, note, touched }` to `changes` (capped at the latest 5 entries).
 
 ## Output
 

@@ -30,7 +30,7 @@ Add responsive combat impact, movement juice, ability VFX, spatial audio, and ch
 2. Trigger the ability/movement sequence repeatedly via `user_keyboard_input`, `user_mouse_input`, or `character_navigation`.
 3. Record `video_capture` (`datamodel_type: "Client"`) to verify visual beat alignment, animation marker sync, camera reaction, and clean fade-out.
 4. Run a single `execute_luau` (`Client`) check (or `rbx-scene-analysis`) after repeated triggers to verify zero orphaned VFX instances or `RenderStepped` bindings remain, and confirm clean `get_console_output`.
-5. Stop Play mode (`is_start: false`), and update this feature's `ServerStorage.Studkit.Manifest.<System>` module (`owner`, `status = "verified"`, `updatedAt`, `summary`, `paths`, `seams`).
+5. Stop Play mode (`is_start: false`), and update this feature's `ServerStorage.Studkit.Manifest.<System>` module (`owner`, `status = "verified"`, `updatedAt`, `summary`, `paths`, `seams`), prepending `{ author, date, note, touched }` to `changes` (capped at the latest 5 entries).
 
 ## Output
 

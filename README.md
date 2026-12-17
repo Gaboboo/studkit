@@ -1,10 +1,13 @@
-# studkit (`v1.1`)
+# studkit (`v1.1.1`)
 
 A Studio-native Agent Skills suite for building, styling, testing, and auditing Roblox games directly inside Roblox Studio (no Rojo required), built for both solo developers and multi-developer Team Create places.
 
 Works with **Codex**, **Antigravity**, and other `SKILL.md`-compatible coding agents connected to the **Roblox Studio MCP server**.
 
 ## Changelog
+
+### v1.1.1 — Capped Per-System Change History
+- **Capped `changes` log inside `Manifest.<System>`:** Tracks the latest **5** edits per system (`author`, `date`, `note`, `touched`) newest-first so teammates and AIs see who changed what without bloating file size.
 
 ### v1.1 — Team Create Multi-Developer Manifest
 - **Per-system `ServerStorage.Studkit.Manifest` folder:** Stores one small `ModuleScript` per feature or screen (`Manifest.Inventory`, `Manifest.ShopUI`) instead of one shared file, so multiple developers' AIs never overwrite each other's manifest entries in Team Create.

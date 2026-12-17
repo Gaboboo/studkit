@@ -75,6 +75,6 @@ Load [references/testing.md](references/testing.md) and run checks scaled by **r
 ## 5. Phase 4: Audit, Manifest Update & Evidence Report
 
 1. **Risk-gated Critic audit:** Run a fresh read-only Critic review (`studkit-audit`, using a subagent when supported by the host, otherwise an explicit adversarial self-audit) whenever `rigor: strict` OR `rigor: standard` touched high-risk seams. Fix blockers and re-verify (cap automated fix-test loops at 2 retries).
-2. **Update `ServerStorage.Studkit.Manifest.<System>`:** Create or update only this system's own `ModuleScript` inside the `ServerStorage.Studkit.Manifest` folder (`system`, `owner`, `status = "verified"`, `updatedAt`, `summary`, `paths`, `seams`) so teammates' manifests are never overwritten. Update slice status in `ServerStorage.Studkit.Blueprints` if applicable.
+2. **Update `ServerStorage.Studkit.Manifest.<System>`:** Create or update only this system's own `ModuleScript` inside the `ServerStorage.Studkit.Manifest` folder (`system`, `owner`, `status = "verified"`, `updatedAt`, `summary`, `paths`, `seams`) so teammates' manifests are never overwritten. Prepend `{ author, date, note, touched }` to `changes` and cap `changes` to the latest **5** entries (read the author handle from `PlaceConfig` or ask once per session if unknown). Update slice status in `ServerStorage.Studkit.Blueprints` if applicable.
 3. Pause if `gate: checkpoint`.
 4. Emit one **Evidence Report** under **Results** (`PASS`, `FAIL`, or `Unverified` per criterion with observed proof), then follow `save` (`prompt` vs `auto`).

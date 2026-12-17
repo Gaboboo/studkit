@@ -23,7 +23,7 @@ Present **In My Own Words** with the proposed setup table and wait for explicit 
 
 - **Service folder layout:** Clean folders only where missing (for example `ReplicatedStorage.Shared`, `ReplicatedStorage.Remotes`, `ServerScriptService.Systems`, `StarterPlayer.StarterPlayerScripts.Controllers`). Preserve all existing scripts and folders.
 - **Persistent place manifest (`ServerStorage.Studkit.PlaceConfig`):** Non-executing `ModuleScript` storing control defaults (`gate`, `rigor`, `save`), path conventions, cleanup pattern, UI theme token path, and optional Team Create reminder (commit Script Drafts so collaborators/AI see changes).
-- **Per-system build cache folder (`ServerStorage.Studkit.Manifest`):** A `Folder` containing one small `ModuleScript` per existing system or screen (`Manifest.<System>`), recording `system`, `owner`, `status` (`"existing" | "verified"`), `updatedAt`, `summary`, `paths`, and `seams` so teammates never overwrite one shared manifest file.
+- **Per-system build cache folder (`ServerStorage.Studkit.Manifest`):** A `Folder` containing one small `ModuleScript` per existing system or screen (`Manifest.<System>`), recording `system`, `owner`, `status` (`"existing" | "verified"`), `updatedAt`, `summary`, `paths`, `seams`, and `changes` (capped at the latest 5 `{ author, date, note, touched }` entries) so teammates never overwrite one shared manifest file.
 - **Optional starter seams:** Only if requested or missing, propose a lightweight shared `CleanupScope` `ModuleScript` and `UITheme` placeholder in `ReplicatedStorage`.
 
 ## 3. Apply Approved Setup & Verify
