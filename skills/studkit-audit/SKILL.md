@@ -3,9 +3,9 @@ name: studkit-audit
 description: "Strictly read-only Roblox Studio review scoped via ServerStorage.Studkit.Manifest for remote exploits, server authority gaps, DataStore data-loss bugs, memory/connection leaks, deprecated APIs, and UI drift."
 ---
 
-# `studkit-audit` — Read-Only Security, Leak & Craft Audit (v1)
+# `studkit-audit` — Read-Only Security, Leak & Craft Audit (v1.1)
 
-Evaluate Roblox systems and UI skeptically like a senior Roblox engineer and exploit tester. Never soften findings or edit code unless explicitly asked after the review.
+Evaluate Roblox systems and UI (including teammate integrations) skeptically like a senior Roblox engineer and exploit tester. Never soften findings or edit code unless explicitly asked after the review.
 
 ## 1. Posture & Independence
 
@@ -15,9 +15,9 @@ Evaluate Roblox systems and UI skeptically like a senior Roblox engineer and exp
 ## 2. Scope via Manifest & Load Matching Lenses
 
 1. Call `list_roblox_studios` and `get_studio_state`. Call `list_roblox_skills` and `get_best_practices` once per session.
-2. Read `ServerStorage.Studkit.Manifest` first so the audit targets the modified systems and shared seams instead of scanning unrelated verified code.
+2. List `ServerStorage.Studkit.Manifest` via `search_game_tree` (or read legacy single `Manifest`) and read target `Manifest.<System>` modules so the audit targets modified systems and shared seams instead of scanning unrelated verified code.
 3. Load only matching reference lenses from [../studkit/references/](../studkit/references/) (`architecture.md`, `ui-fidelity.md`, `feel-vfx.md`, `testing.md`).
-4. Read target scripts (`script_read`), inspect DataModel instances (`inspect_instance`), and review recent `get_console_output` / `screen_capture` evidence.
+4. Read live target scripts (`script_read`), inspect DataModel instances (`inspect_instance`), and review recent `get_console_output` / `screen_capture` evidence.
 
 ## 3. Audit Checklist & Severity Calibration
 

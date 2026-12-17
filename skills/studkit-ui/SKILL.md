@@ -1,28 +1,29 @@
 ---
 name: studkit-ui
-description: "Strict screenshot-to-Roblox-UI and UX builder: extracts an exact Visual Spec, patches existing UI incrementally, provides UI imagery preview first via screen_capture, and verifies responsive parity with Device Simulator."
+description: "Strict screenshot-to-Roblox-UI and UX builder: checks Manifest for teammate screens/theme tokens, extracts an exact Visual Spec, patches existing UI incrementally, provides UI imagery preview first via screen_capture, and verifies responsive parity."
 ---
 
-# `studkit-ui` — Strict Screenshot-to-UI & UX Replication (v1)
+# `studkit-ui` — Strict Screenshot-to-UI & UX Replication (v1.1)
 
-Build or patch Roblox UI directly inside `StarterGui` with strict visual fidelity to reference screenshots, incremental patching against `Manifest`, and an explicit UI imagery preview checkpoint before wiring full logic.
+Build or patch Roblox UI directly inside `StarterGui` with strict visual fidelity to reference screenshots, Team Create awareness via `Manifest`, incremental patching, and an explicit UI imagery preview checkpoint before wiring full logic.
 
 ## Mandatory Lens & Pre-flight
 
 1. Read [../studkit/references/ui-fidelity.md](../studkit/references/ui-fidelity.md) once per session before planning or creating any `GuiObject`.
 2. Call `list_roblox_studios` and `get_studio_state` (`Edit` mode required to build). Call `list_roblox_skills`, `get_best_practices`, and load `rbx-device-simulator-lua` once per session.
-3. Read `ServerStorage.Studkit.Manifest` and `ServerStorage.Studkit.PlaceConfig` via `script_read` first to locate existing screens and shared `ReplicatedStorage` UI theme tokens without scanning the entire DataModel.
+3. Read `ServerStorage.Studkit.PlaceConfig` and list `ServerStorage.Studkit.Manifest` via `search_game_tree` (falling back cleanly if `Manifest` is a legacy single `ModuleScript`). Read relevant `Manifest.<Screen>` and theme entries so you reuse teammates' `ReplicatedStorage` UI theme tokens and check for `in_progress` conflicts.
 
 ## Workflow
 
 ### 1. Visual Spec Extraction (Before Building)
 - When the user supplies a screenshot, produce the **Visual Spec Table** defined in [ui-fidelity.md](../studkit/references/ui-fidelity.md): anchor zones, sizing ratios, exact hex colors, `UIGradient` stops/angles, `UICorner` radii, `UIStroke` thickness/colors, closest Roblox fonts/weights, padding, custom icon slots, and interactive/edge states (`hover`, `pressed`, `selected`, `disabled`, `empty`, `loading`, `error`, `overflow`).
 - Identify any artwork requiring `rbxassetid://` uploads up front instead of fabricating ugly placeholder geometry.
+- Warn if another developer's `Manifest` entry shows active `in_progress` work on the target screen or shared theme tokens.
 - Pause for user confirmation when `gate` is `align` or `checkpoint` (skip pause only when `gate=auto` or already approved in this turn).
 
 ### 2. Theme Tokens & Incremental Build (`Edit` Mode)
-- **Patch existing screens, do not rebuild from scratch:** If the target `ScreenGui` already exists in `Manifest` / `StarterGui`, inspect and update only the affected frames/elements instead of wiping and regenerating the entire GUI tree (unless a full redesign was requested).
-- Create or update a shared UI Theme `ModuleScript` in `ReplicatedStorage` when establishing a game's visual language so future screens stay consistent.
+- **Patch existing screens, do not rebuild from scratch:** If the target `ScreenGui` already exists in `Manifest` / `StarterGui`, inspect live properties and update only affected frames/elements instead of wiping and regenerating the entire GUI tree (unless a full redesign was requested). Always call `script_read` on existing UI controllers before `multi_edit`.
+- Create or update a shared UI Theme `ModuleScript` in `ReplicatedStorage` when establishing a game's visual language so teammates' screens stay consistent.
 - Build or patch `ScreenGui` hierarchies via `execute_luau` (`datamodel_type: "Edit"`), wrapped in `ChangeHistoryService` recording when supported so `Ctrl+Z` reverts cleanly.
 - Enforce `ZIndexBehavior = Enum.ZIndexBehavior.Sibling`, intentional `ScreenInsets` / `IgnoreGuiInset`, `Scale` + `UIAspectRatioConstraint` + `UISizeConstraint`, `UIListLayout` / `UIGridLayout` + `UIPadding`, and `UITextSizeConstraint`.
 
@@ -31,8 +32,8 @@ Build or patch Roblox UI directly inside `StarterGui` with strict visual fidelit
 2. **Wire interactions & verify responsiveness:** Connect client UI controllers and interruptible `TweenService` hover/press states in `StarterPlayerScripts` (`multi_edit`), supporting mouse/keyboard, touch, and gamepad (`UserInputService.PreferredInput`).
 3. Run `rbx-device-simulator-lua` across desktop and phone viewports to verify zero clipping, zero TopBar overlap, and readable touch targets.
 4. Run a batched `start_stop_play` check clicking real buttons via `user_mouse_input` (`instance_path: "LocalPlayer.PlayerGui..."`), verifying `empty`, `populated`, `overflow`, and `get_console_output` with zero errors. Return Studio to `Edit` mode.
-5. Update `ServerStorage.Studkit.Manifest` with the screen's `StarterGui` / controller paths, UI theme path, and `verified` status.
+5. Update only this screen's own `ServerStorage.Studkit.Manifest.<Screen>` module (`system`, `owner`, `status = "verified"`, `updatedAt`, `summary`, `paths`, `seams`).
 
 ## Output
 
-Report **Results** with created/patched `StarterGui` and script paths, the side-by-side visual parity checklist (`PASS` / `FAIL` / `Unverified`), device viewport results, any missing custom `rbxassetid://` art slots, updated `Manifest` entry, and ask before calling `save_place`.
+Report **Results** with created/patched `StarterGui` and script paths, the side-by-side visual parity checklist (`PASS` / `FAIL` / `Unverified`), device viewport results, any missing custom `rbxassetid://` art slots, `Manifest.<Screen>` update, and ask before calling `save_place`.

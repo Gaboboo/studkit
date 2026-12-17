@@ -1,4 +1,4 @@
-# Studkit Lens: Studio-Native Testing & Verification (v1)
+# Studkit Lens: Studio-Native Testing & Verification (v1.1)
 
 Load this lens during `studkit` Phase 3 (`Test`) or standalone `studkit-test`. Syntax checks or saving without error are never proof of working gameplay or UI.
 
@@ -26,7 +26,7 @@ Run checks from cheapest/deterministic to full Playtests, skipping steps unrelat
 - **Return to `Edit`:** Always call `start_stop_play(is_start=false)` and confirm `Edit` mode.
 
 ### 4. Incremental Skip Rule
-- Do **not** re-test unrelated systems already marked `verified` in `ServerStorage.Studkit.Manifest` unless your edit modified a shared seam (player data schema, shared UI theme tokens, or core remotes).
+- Do **not** re-test unrelated systems already marked `verified` in `ServerStorage.Studkit.Manifest.<System>` (or legacy single `Manifest`) unless your edit modified a shared seam (player data schema, shared UI theme tokens, or core remotes).
 
 ### 5. Specialized Studio Diagnostics (Only When Triggered)
 - **Lag / replication / desync:** `rbx-network-simulator`
