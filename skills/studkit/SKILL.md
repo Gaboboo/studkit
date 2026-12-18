@@ -3,7 +3,7 @@ name: studkit
 description: "Studio-native Roblox game development orchestrator (no Rojo): caches built systems per feature in ServerStorage.Studkit.Manifest for Team Create collaboration, aligns with UI previews, patches incrementally, and runs risk-gated Playtests."
 ---
 
-# `studkit` — Studio-Native Roblox Architecture & Testing Loop (v1.1)
+# `studkit` — Studio-Native Roblox Architecture & Testing Loop (v1.2)
 
 Build, polish, test, and audit Roblox games directly inside Roblox Studio, solo or in Team Create with multiple developers, using per-system manifests, incremental patching, strict UI previews, and risk-gated verification.
 
@@ -27,9 +27,9 @@ Use the matching bold lead-in. State the essential point first and omit empty fi
 ## 1. Studio Pre-flight, Team Cache & Controls
 
 1. **Select Studio instance & mode:** Call `list_roblox_studios` and `get_studio_state`. Persistent script and instance edits require `Edit` mode; changes made in `Client` or `Server` Play mode revert when stopped.
-2. **Once-per-session Roblox docs:** Call `list_roblox_skills` and `get_best_practices` once per conversation (do not re-run on follow-up turns unless touching a new engine area). Load matching Studio skills (`rbx-unit-test`, `rbx-device-simulator-lua`, `rbx-debug`, `rbx-network-simulator`, `rbx-perf-profiling`, `rbx-scene-analysis`, `rbx-docs-search`) via `get_roblox_skill`, or read full guides via `http_get` (no query).
+2. **Once-per-session docs & zero reloads:** Call `list_roblox_skills` and `get_best_practices` at most once per conversation. Never reload `references/*.md`, `PlaceConfig`, `Manifest.<System>`, or `get_roblox_skill` docs that are already in your current session context.
 3. **Read Team-Aware Cache (`ServerStorage.Studkit.Manifest`):**
-   - Call `script_read` on `ServerStorage.Studkit.PlaceConfig` and `search_game_tree(path="ServerStorage.Studkit.Manifest", datamodel_type="Edit")` to list all per-system manifests created by you or teammates (falling back cleanly if `Manifest` is a legacy single `ModuleScript`).
+   - On a fresh session, call `script_read` on `ServerStorage.Studkit.PlaceConfig` and `search_game_tree(path="ServerStorage.Studkit.Manifest", datamodel_type="Edit")` to list per-system manifests (falling back cleanly if `Manifest` is a legacy single `ModuleScript`).
    - Read only the relevant `ServerStorage.Studkit.Manifest.<System>` modules (in parallel) plus `ServerStorage.Studkit.Blueprints` when executing a blueprint slice.
    - **Never crawl the whole DataModel** when `Manifest` already maps existing systems. Inspect or `script_read` only the specific scripts, remotes, and GUIs this task touches or integrates with.
    - Never re-run `script_read` on a script unchanged since you last read it in this session, **unless** a teammate in Team Create may have edited it manually.
@@ -37,7 +37,10 @@ Use the matching bold lead-in. State the essential point first and omit empty fi
    - `gate: align` (`align` | `checkpoint` | `auto`)
    - `rigor: standard` (`fast` | `standard` | `strict`)
    - `save: prompt` (`never` | `prompt` | `auto`) — Never call `save_place` after intermediate edits.
-5. **Trivial fast path:** For tiny unambiguous tweaks (copy change, single constant like walkspeed or cooldown), skip Alignment and Audit. Read the live target script, edit via `multi_edit`, run a quick Play-mode smoke test + `get_console_output`, and report brief **Results**.
+5. **Fast paths (avoid heavy loops on small edits):**
+   - **Trivial fast path:** For tiny unambiguous tweaks (copy change, single constant like walkspeed or cooldown), skip Alignment and Audit. Read the live target script, edit via `multi_edit`, run one quick smoke check + `get_console_output`, and report brief **Results**.
+   - **Targeted Patch fast path:** When swapping assets/icons, colors, or small behavior on an already-verified `Manifest.<System>` target (or when the user specifies `"Edit mode only"` / `"keep layout"`), read only the affected script/UI, reuse guidance already in context, apply the minimal patch, run **one** focused verification pass (1 `screen_capture` or 1 Edit-mode check; skip Play mode if `"Edit mode only"` and skip multi-viewport sweeps if layout did not change), update `Manifest.<System>`, and report **Results**.
+   - **Asset upload folder reuse:** Before generating multiple images/assets for Roblox upload, save them inside an already-approved MCP Open Cloud upload directory (or ask before creating a new folder) to avoid permission-blocked retries.
 
 ## 2. Phase 1: Align (With Team Collision Check)
 

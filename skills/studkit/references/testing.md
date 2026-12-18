@@ -1,10 +1,13 @@
-# Studkit Lens: Studio-Native Testing & Verification (v1.1)
+# Studkit Lens: Studio-Native Testing & Verification (v1.2)
 
-Load this lens during `studkit` Phase 3 (`Test`) or standalone `studkit-test`. Syntax checks or saving without error are never proof of working gameplay or UI.
+Load this lens once per session during `studkit` Phase 3 (`Test`) or standalone `studkit-test`. Syntax checks or saving without error are never proof of working gameplay or UI.
 
-## Verification Ladder (Risk-Gated & Batched)
+## Verification Ladder (Risk-Gated, Single-Pass & Batched)
 
-Run checks from cheapest/deterministic to full Playtests, skipping steps unrelated to the change:
+Run checks from cheapest/deterministic to full Playtests, skipping steps unrelated to the change and never repeating identical checks in the same turn:
+
+### 0. Edit-Mode-Only & Asset-Swap Fast Check
+- If the user explicitly requests `"Edit mode only"` or the change only swaps assets/copy on an existing layout, run **1** focused Edit-mode verification pass (`execute_luau` check + `screen_capture`), skip `start_stop_play` and multi-viewport sweeps, and mark runtime Playtest behavior `Unverified (Edit-mode only requested)`.
 
 ### 1. Pure Logic Unit Tests (`rbx-unit-test`)
 - Load `rbx-unit-test` via `get_roblox_skill` once per session.
@@ -13,7 +16,7 @@ Run checks from cheapest/deterministic to full Playtests, skipping steps unrelat
 ### 2. Edit-Mode UI Visual & Device Checks (UI Changes Only)
 - Inspect affected `StarterGui` bounds (`AbsoluteSize` / `AbsolutePosition`) in one `execute_luau` (`Edit`) call.
 - Run `screen_capture` and compare against the Visual Spec / reference screenshot **before** wiring full logic or moving to subsequent screens.
-- Run `rbx-device-simulator-lua` across desktop and mobile viewports when layout geometry changed.
+- Run `rbx-device-simulator-lua` across desktop and mobile viewports only when layout geometry or sizing changed.
 
 ### 3. Batched Live Playtest (`start_stop_play`)
 - Boot Play mode (`start_stop_play(is_start=true)`) and confirm `Client` + `Server` availability via `get_studio_state`.

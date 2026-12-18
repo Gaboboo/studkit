@@ -38,7 +38,7 @@ Construct or update `StarterGui` hierarchies in `Edit` mode via `execute_luau` (
 
 ## 2. Multi-Device & Input Polish
 
-- Run `rbx-device-simulator-lua` (via `get_roblox_skill`) across desktop (16:9) and mobile/phone viewports to verify zero clipping, readable text, and no thumbstick/topbar overlap.
+- Run `rbx-device-simulator-lua` (via `get_roblox_skill`, loaded once per session) across desktop (16:9) and mobile/phone viewports whenever layout geometry, sizing, or constraints are created or modified. Skip redundant multi-viewport sweeps on asset-only, color-only, or copy-only swaps where layout did not change.
 - Support mouse/keyboard, touch, and gamepad cleanly (`UserInputService.PreferredInput`, `Selectable` / `GuiService.SelectedObject`, Input Action System).
 - Keep button hover/press tweens crisp and interruptible (`TweenService` canceling prior state tweens cleanly on pointer exit or rapid clicks).
 - Verify all data-driven lists/grids for `empty` (`0` items), `populated`, and `overflow` (`ScrollingFrame` with `AutomaticCanvasSize`, long item names, large formatted numbers).

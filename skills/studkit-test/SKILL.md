@@ -3,19 +3,19 @@ name: studkit-test
 description: "Standalone Roblox Studio verification and Playtest runner: uses Manifest.<System> targets, runs rbx-unit-test, UI layout/device checks, batched Server/Client Play-mode assertions, and console gates to produce an Evidence Report."
 ---
 
-# `studkit-test` — Studio Playtest & Verification Runner (v1.1)
+# `studkit-test` — Studio Playtest & Verification Runner (v1.2)
 
-Prove Roblox scripts, gameplay systems, and UI (built by you or teammates) work inside Studio using batched Play-mode assertions without modifying game architecture unless asked to fix discovered failures.
+Prove Roblox scripts, gameplay systems, and UI (built by you or teammates) work inside Studio using single-pass batched assertions without modifying game architecture unless asked to fix discovered failures.
 
 ## Mandatory Lens & Pre-flight
 
-1. Read [../studkit/references/testing.md](../studkit/references/testing.md) once per session.
-2. Call `list_roblox_studios` and `get_studio_state`. Call `list_roblox_skills` and `get_best_practices` once per session, loading `rbx-unit-test`, `rbx-device-simulator-lua`, and diagnostic Studio skills (`rbx-network-simulator`, `rbx-perf-profiling`, `rbx-scene-analysis`, `rbx-debug`) as needed.
-3. List `ServerStorage.Studkit.Manifest` via `search_game_tree` (or read legacy single `Manifest`) and read target `Manifest.<System>` modules to scope tests to the target system and its direct seams without re-testing unrelated verified systems.
+1. Read [../studkit/references/testing.md](../studkit/references/testing.md) once per session (never reload if already read in this chat).
+2. Call `list_roblox_studios` and `get_studio_state`. Call `list_roblox_skills`, `get_best_practices`, and load `rbx-unit-test` / `rbx-device-simulator-lua` at most once per session (skip tools unrelated to the test scope).
+3. List `ServerStorage.Studkit.Manifest` via `search_game_tree` (or read legacy single `Manifest`) once per session and read only target `Manifest.<System>` modules to scope tests without re-testing unrelated verified systems.
 
 ## Execution Ladder
 
-Run only relevant tiers in order from fastest deterministic checks to full Playtests:
+Run only relevant tiers in order from fastest deterministic checks to full Playtests (skip `start_stop_play` if the user specifies `"Edit mode only"`, and never repeat identical checks in the same pass):
 
 1. **Unit tests (`rbx-unit-test`):** Run unit tests for touched `ModuleScript`s covering boundary inputs (`0`, negative, `NaN`, `math.huge`, empty tables, max bounds).
 2. **Edit-mode UI & structure checks (when UI is in scope):** Verify hierarchy/properties, UI `AbsoluteSize`/`AbsolutePosition` in one `execute_luau` call, `screen_capture` visual comparison against any reference image, and `rbx-device-simulator-lua` across desktop and mobile viewports.

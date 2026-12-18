@@ -1,10 +1,15 @@
-# studkit (`v1.1.1`)
+# studkit (`v1.2`)
 
 A Studio-native Agent Skills suite for building, styling, testing, and auditing Roblox games directly inside Roblox Studio (no Rojo required), built for both solo developers and multi-developer Team Create places.
 
 Works with **Codex**, **Antigravity**, and other `SKILL.md`-compatible coding agents connected to the **Roblox Studio MCP server**.
 
 ## Changelog
+
+### v1.2 — Targeted Patch Mode & Low-Overhead Verification
+- **Targeted Patch fast path:** When swapping assets/icons, colors, or copy on an existing screen or script (or when specifying `"Edit mode only"` / `"keep layout"`), `studkit` and `studkit-ui` read only the affected script, skip multi-viewport Device Simulator sweeps, and run **one** focused Edit-mode verification pass plus **one** `screen_capture`.
+- **Zero-reload & no-repeat guards:** Prevents reloading `references/*.md`, `PlaceConfig`, `Manifest`, `list_roblox_skills`, `get_best_practices`, or repeating identical checks within the same conversation.
+- **Open Cloud upload folder reuse:** Saves generated images/assets inside an already-approved MCP Open Cloud upload folder (or confirms the path first) to avoid wasted permission-blocked retries.
 
 ### v1.1.1 — Capped Per-System Change History
 - **Capped `changes` log inside `Manifest.<System>`:** Tracks the latest **5** edits per system (`author`, `date`, `note`, `touched`) newest-first so teammates and AIs see who changed what without bloating file size.
@@ -83,7 +88,7 @@ cp -R /tmp/studkit-repo/skills/studkit* ~/.agents/skills/
 rm -rf /tmp/studkit-repo
 ```
 
-Restart Codex after copying so it loads `v1.1`.
+Restart Codex after copying so it loads `v1.2`.
 
 ### Using Codex `$skill-installer`
 

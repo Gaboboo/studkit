@@ -3,15 +3,15 @@ name: studkit-feel
 description: "Roblox VFX, animation, spatial audio, camera kick, and game-feel skill: extends existing Manifest handlers (including teammates' systems), builds client-side presentation with zero debris leaks, and verifies timing via Play-mode video_capture."
 ---
 
-# `studkit-feel` — VFX, Animation, Audio & Game-Feel (v1.1)
+# `studkit-feel` — VFX, Animation, Audio & Game-Feel (v1.2)
 
 Add responsive combat impact, movement juice, ability VFX, spatial audio, and character animation polish cleanly on top of your or your teammates' systems without leaking instances.
 
 ## Mandatory Lens & Pre-flight
 
-1. Read [../studkit/references/feel-vfx.md](../studkit/references/feel-vfx.md) once per session.
-2. Call `list_roblox_studios` and `get_studio_state`. Call `list_roblox_skills` and `get_best_practices` once per session, loading `rbx-generate-animation`, `rbx-scene-analysis`, or `rbx-perf-profiling` when relevant.
-3. Read `ServerStorage.Studkit.PlaceConfig` and list `ServerStorage.Studkit.Manifest` via `search_game_tree` (falling back cleanly if `Manifest` is a legacy single `ModuleScript`). Read relevant `Manifest.<System>` entries to find teammates' remotes/attributes/controllers without scanning the whole place.
+1. Read [../studkit/references/feel-vfx.md](../studkit/references/feel-vfx.md) once per session (never reload if already read in this chat).
+2. Call `list_roblox_studios` and `get_studio_state`. Call `list_roblox_skills` and `get_best_practices` once per session, loading `rbx-generate-animation`, `rbx-scene-analysis`, or `rbx-perf-profiling` only when relevant.
+3. Read `ServerStorage.Studkit.PlaceConfig` and list `ServerStorage.Studkit.Manifest` via `search_game_tree` (or read legacy single `ModuleScript`) once per session. Read relevant `Manifest.<System>` entries to find teammates' remotes/attributes/controllers without scanning the whole place.
 
 ## Workflow
 

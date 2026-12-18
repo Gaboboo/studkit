@@ -3,15 +3,23 @@ name: studkit-ui
 description: "Strict screenshot-to-Roblox-UI and UX builder: checks Manifest for teammate screens/theme tokens, extracts an exact Visual Spec, patches existing UI incrementally, provides UI imagery preview first via screen_capture, and verifies responsive parity."
 ---
 
-# `studkit-ui` — Strict Screenshot-to-UI & UX Replication (v1.1)
+# `studkit-ui` — Strict Screenshot-to-UI & UX Replication (v1.2)
 
-Build or patch Roblox UI directly inside `StarterGui` with strict visual fidelity to reference screenshots, Team Create awareness via `Manifest`, incremental patching, and an explicit UI imagery preview checkpoint before wiring full logic.
+Build or patch Roblox UI directly inside `StarterGui` with strict visual fidelity to reference screenshots, Team Create awareness via `Manifest`, targeted low-overhead patching, and an explicit UI imagery preview checkpoint before wiring full logic.
 
 ## Mandatory Lens & Pre-flight
 
-1. Read [../studkit/references/ui-fidelity.md](../studkit/references/ui-fidelity.md) once per session before planning or creating any `GuiObject`.
-2. Call `list_roblox_studios` and `get_studio_state` (`Edit` mode required to build). Call `list_roblox_skills`, `get_best_practices`, and load `rbx-device-simulator-lua` once per session.
-3. Read `ServerStorage.Studkit.PlaceConfig` and list `ServerStorage.Studkit.Manifest` via `search_game_tree` (falling back cleanly if `Manifest` is a legacy single `ModuleScript`). Read relevant `Manifest.<Screen>` and theme entries so you reuse teammates' `ReplicatedStorage` UI theme tokens and check for `in_progress` conflicts.
+1. Read [../studkit/references/ui-fidelity.md](../studkit/references/ui-fidelity.md) once per session (never reload if already read in this chat, and skip reloading on targeted asset/copy patches).
+2. Call `list_roblox_studios` and `get_studio_state` (`Edit` mode required to build). Call `list_roblox_skills`, `get_best_practices`, and load `rbx-device-simulator-lua` at most once per session (skip `rbx-device-simulator-lua` if layout geometry will not change).
+3. Read `ServerStorage.Studkit.PlaceConfig` and list `ServerStorage.Studkit.Manifest` via `search_game_tree` (or read legacy single `ModuleScript`) once per session. Read relevant `Manifest.<Screen>` and theme entries so you reuse teammates' `ReplicatedStorage` UI theme tokens and check for `in_progress` conflicts.
+
+## Targeted Asset/Copy Patch Mode (Low Overhead)
+
+When swapping icons/images, colors, or copy on an existing screen while keeping layout intact (or when the user says `"Edit mode only"` / `"keep layout"`):
+
+- **Asset folder reuse:** Save generated images inside an already-approved MCP Open Cloud upload directory (or confirm the folder path up front) so uploads are not blocked by folder permissions.
+- **Minimal touch:** Read only the affected UI script/mapper, patch the image IDs/properties in `Edit` mode, and skip multi-viewport Device Simulator sweeps since layout sizing did not change.
+- **Single focused verification pass:** Run **1** Edit-mode check (confirming image load/mapping) and **1** `screen_capture` preview instead of repeating passes. Skip `start_stop_play` when `"Edit mode only"` is requested. Update `Manifest.<Screen>` and stop.
 
 ## Workflow
 
