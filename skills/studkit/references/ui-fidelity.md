@@ -1,10 +1,17 @@
-# Studkit Lens: Strict UI/UX Replication & Roblox UI Craft
+# Studkit Lens: Strict UI/UX Replication & Roblox UI Craft (v1.3)
 
-Load this lens whenever building, restyling, or reviewing UI/UX, and **always** when a reference screenshot or mockup is provided.
+Load this lens whenever building, restyling, or reviewing UI/UX, and **always** when a reference screenshot is provided or when adding new UI into an existing game.
 
-## 1. Strict Screenshot-to-UI Protocol
+## 1. Strict Screenshot-to-UI & In-Game Style Matching Protocol
 
-When the user gives a screenshot to copy, **never guess or substitute generic Roblox styling**.
+Never guess generic Roblox styling when you have either a user-supplied screenshot **or** existing UI in `StarterGui`.
+
+### Step A0 — When No Screenshot Is Provided (Match Existing Game UI)
+If the user asks to add a new button, panel, or modal without attaching a reference screenshot:
+1. Check `Manifest` / `StarterGui` and `ReplicatedStorage` (`UITheme`) for existing UI already in the place.
+2. Pick **1** representative existing HUD button and/or **1** existing modal/panel already in `StarterGui`, ensure it is temporarily visible in `Edit` mode, capture **1** `screen_capture` of the live in-game UI, and inspect its properties (`UICorner`, `UIStroke`, `UIGradient`, `FontFace`, `TextStroke`, layered bevels/shadows, `ScaleType`/`SliceCenter`, and button tween behavior).
+   - *Quota guard:* Cap reference captures at **1** representative existing screen/widget, and skip re-capturing if that style is already in your current session context.
+3. Use that live capture + property read as your reference target in Step A below so the new button/modal looks native to the game.
 
 ### Step A — Extract a locked Visual Spec Table first
 Inspect the screenshot carefully and document every layer before writing code or creating `GuiObject`s:

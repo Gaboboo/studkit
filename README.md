@@ -1,10 +1,14 @@
-# studkit (`v1.2`)
+# studkit (`v1.3`)
 
 A Studio-native Agent Skills suite for building, styling, testing, and auditing Roblox games directly inside Roblox Studio (no Rojo required), built for both solo developers and multi-developer Team Create places.
 
 Works with **Codex**, **Antigravity**, and other `SKILL.md`-compatible coding agents connected to the **Roblox Studio MCP server**.
 
 ## Changelog
+
+### v1.3 — In-Game UI Matching & Concept-to-3D-Parts FX
+- **Match existing game UI when no screenshot is attached:** When adding a new button, panel, or modal without a reference screenshot, `studkit-ui`, `studkit-align`, and `ui-fidelity.md` capture **1** representative existing HUD button/modal in `StarterGui` and inspect its live properties (`UICorner`, `UIStroke`, `UIGradient`, `FontFace`, 9-slice/shadows) so new UI matches the rest of your game.
+- **Concept-image-to-3D-parts VFX:** When designing new custom FX in `studkit-feel`, generates **1** visual concept image first (skipping image gen on small color/timing tweaks) and uses it as a blueprint to build real **3D Roblox parts and FX elements** (`Part`/`MeshPart`, `Beam`, `Trail`, `ParticleEmitter`, `PointLight`, `TweenService`) instead of replacing 3D FX with flat image decals alone.
 
 ### v1.2 — Targeted Patch Mode & Low-Overhead Verification
 - **Targeted Patch fast path:** When swapping assets/icons, colors, or copy on an existing screen or script (or when specifying `"Edit mode only"` / `"keep layout"`), `studkit` and `studkit-ui` read only the affected script, skip multi-viewport Device Simulator sweeps, and run **one** focused Edit-mode verification pass plus **one** `screen_capture`.
@@ -88,7 +92,7 @@ cp -R /tmp/studkit-repo/skills/studkit* ~/.agents/skills/
 rm -rf /tmp/studkit-repo
 ```
 
-Restart Codex after copying so it loads `v1.2`.
+Restart Codex after copying so it loads `v1.3`.
 
 ### Using Codex `$skill-installer`
 

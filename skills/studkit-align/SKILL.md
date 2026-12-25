@@ -3,7 +3,7 @@ name: studkit-align
 description: "Strictly read-only pre-build alignment checkpoint for Roblox Studio: reads teammates' ServerStorage.Studkit.Manifest entries first, flags active teammate conflicts, applies Roblox best practices, and locks an Architecture Contract and Visual Spec."
 ---
 
-# `studkit-align` — Read-Only Architecture, Team Conflict & Visual Alignment (v1.1)
+# `studkit-align` — Read-Only Architecture, Team Conflict & Visual Alignment (v1.3)
 
 Verify you and the user share the exact same architectural and visual plan before modifying a single script or instance in Roblox Studio, using `Manifest` to see what teammates built and avoid stepping on active work.
 
@@ -16,7 +16,7 @@ Verify you and the user share the exact same architectural and visual plan befor
   2. Read `ServerStorage.Studkit.PlaceConfig` via `script_read` and list `ServerStorage.Studkit.Manifest` via `search_game_tree(path="ServerStorage.Studkit.Manifest", datamodel_type="Edit")` (falling back cleanly if `Manifest` is a legacy single `ModuleScript`). Read relevant `Manifest.<System>` modules in parallel.
   3. Inspect or `script_read` only the specific target paths and shared seams relevant to this request.
   4. **Collision check:** Flag any target or shared dependency marked `status = "in_progress"` by another developer in `Manifest`.
-- **If a UI screenshot or layout mockup is provided:** Load [../studkit/references/ui-fidelity.md](../studkit/references/ui-fidelity.md) and extract a complete **Visual Spec Table** (regions, proportions, hex palette, gradients, corner radii, strokes, typography, icon slots, and states).
+- **If UI work is requested:** Load [../studkit/references/ui-fidelity.md](../studkit/references/ui-fidelity.md) once per session. Extract a complete **Visual Spec Table** from the user's screenshot, or (when no screenshot is provided) from **1** `screen_capture` + property read of a representative existing button/modal in `StarterGui`.
 
 ## Reply Format
 

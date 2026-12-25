@@ -3,9 +3,9 @@ name: studkit-feel
 description: "Roblox VFX, animation, spatial audio, camera kick, and game-feel skill: extends existing Manifest handlers (including teammates' systems), builds client-side presentation with zero debris leaks, and verifies timing via Play-mode video_capture."
 ---
 
-# `studkit-feel` — VFX, Animation, Audio & Game-Feel (v1.2)
+# `studkit-feel` — VFX, Animation, Audio & Game-Feel (v1.3)
 
-Add responsive combat impact, movement juice, ability VFX, spatial audio, and character animation polish cleanly on top of your or your teammates' systems without leaking instances.
+Add responsive combat impact, movement juice, ability VFX (using a concept image as a blueprint to build real 3D Roblox parts and FX elements), spatial audio, and character animation polish cleanly on top of your or your teammates' systems without leaking instances.
 
 ## Mandatory Lens & Pre-flight
 
@@ -15,13 +15,14 @@ Add responsive combat impact, movement juice, ability VFX, spatial audio, and ch
 
 ## Workflow
 
-### 1. Align on Timing & Replication
-- Present **In My Own Words**: exact trigger seam (`Manifest` remote/attribute -> client handler), any teammate `in_progress` warning if applicable, visual/audio/camera beats (anticipation, impact/hitstop, follow-through, decay), target `AnimationPriority` / markers, and motion-settings respect (camera shake toggle/scale).
+### 1. Align on Timing, Visual Concept & Replication
+- For **brand-new custom VFX** without an existing visual target, generate **1** concept image first (never multiple images) showing the core, shockwave layers, silhouette, and palette, and preview it with the user before building (skip image generation on small numeric, color, or timing tweaks to existing FX).
+- Present **In My Own Words**: exact trigger seam (`Manifest` remote/attribute -> client handler), any teammate `in_progress` warning if applicable, 3D Roblox parts/FX elements planned to resemble the concept image, visual/audio/camera beats (anticipation, impact/hitstop, follow-through, decay), target `AnimationPriority` / markers, and motion-settings respect.
 - Pause for approval unless already confirmed in the current turn or `gate=auto`.
 
-### 2. Build Client-Side Polish (`Edit` Mode)
+### 2. Build Client-Side 3D FX & Polish (`Edit` Mode)
 - Always call `script_read` on live target scripts before `multi_edit` so manual edits by teammates are preserved; patch controllers cleanly rather than rewriting working gameplay logic.
-- Keep authoritative logic on the server; execute all `ParticleEmitter:Emit()`, `Beam`, `Trail`, `Highlight`, `TweenService`, `Lighting` pulses, camera recoil/FOV kicks, and Audio API (`AudioPlayer`, `AudioEmitter`, `AudioListener`, `Wire`) graphs on the `Client`.
+- **Build real Roblox 3D FX matching the concept image:** Construct layered `Part` / `MeshPart` / `SpecialMesh` geometry, `Beam`s, `Trail`s, `ParticleEmitter:Emit()` bursts, `Highlight`s, `PointLight` flashes, `TweenService` motion, camera recoil/FOV kicks, and Audio API (`AudioPlayer`, `AudioEmitter`, `AudioListener`, `Wire`) graphs on the `Client` (never replace 3D geometry with flat image decals alone). Keep authoritative logic on the server.
 - Use `generate_animation` (`datamodel_type: "Edit"`) when creating new R15+ animations or upscaling R6 clips.
 - Enforce deterministic cleanup for every spawned `Attachment`, emitter, highlight, tween, and `BindToRenderStep` callback so repeated triggers never leak memory or `Workspace` instances.
 

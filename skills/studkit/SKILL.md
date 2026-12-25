@@ -3,7 +3,7 @@ name: studkit
 description: "Studio-native Roblox game development orchestrator (no Rojo): caches built systems per feature in ServerStorage.Studkit.Manifest for Team Create collaboration, aligns with UI previews, patches incrementally, and runs risk-gated Playtests."
 ---
 
-# `studkit` — Studio-Native Roblox Architecture & Testing Loop (v1.2)
+# `studkit` — Studio-Native Roblox Architecture & Testing Loop (v1.3)
 
 Build, polish, test, and audit Roblox games directly inside Roblox Studio, solo or in Team Create with multiple developers, using per-system manifests, incremental patching, strict UI previews, and risk-gated verification.
 
@@ -50,7 +50,8 @@ Use the matching bold lead-in. State the essential point first and omit empty fi
    - Exact script and instance dot-paths to patch or create.
    - Server vs Client authority, remote contracts, and cleanup strategy (when applicable).
    - Targeted edge cases for the change.
-   - If UI or a reference screenshot is involved, read [references/ui-fidelity.md](references/ui-fidelity.md) and include a locked **Visual Spec Table** before building.
+   - If UI is involved, read [references/ui-fidelity.md](references/ui-fidelity.md) once per session and include a locked **Visual Spec Table** (derived from the user's screenshot, or from 1 `screen_capture` + live property read of a representative existing button/modal in `StarterGui` when no screenshot was attached).
+   - If designing brand-new custom VFX, read [references/feel-vfx.md](references/feel-vfx.md) once per session and plan **1** visual concept image first before building real 3D Roblox parts/FX elements that resemble it.
 4. Pause for approval when `gate` is `align` or `checkpoint`.
 
 ## 3. Phase 2: Build (Incremental & Studio-Native)

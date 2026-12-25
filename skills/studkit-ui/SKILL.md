@@ -3,9 +3,9 @@ name: studkit-ui
 description: "Strict screenshot-to-Roblox-UI and UX builder: checks Manifest for teammate screens/theme tokens, extracts an exact Visual Spec, patches existing UI incrementally, provides UI imagery preview first via screen_capture, and verifies responsive parity."
 ---
 
-# `studkit-ui` — Strict Screenshot-to-UI & UX Replication (v1.2)
+# `studkit-ui` — Strict Screenshot-to-UI & UX Replication (v1.3)
 
-Build or patch Roblox UI directly inside `StarterGui` with strict visual fidelity to reference screenshots, Team Create awareness via `Manifest`, targeted low-overhead patching, and an explicit UI imagery preview checkpoint before wiring full logic.
+Build or patch Roblox UI directly inside `StarterGui` with strict visual fidelity to reference screenshots (or the place's existing live UI), Team Create awareness via `Manifest`, targeted low-overhead patching, and an explicit UI imagery preview checkpoint before wiring full logic.
 
 ## Mandatory Lens & Pre-flight
 
@@ -24,7 +24,8 @@ When swapping icons/images, colors, or copy on an existing screen while keeping 
 ## Workflow
 
 ### 1. Visual Spec Extraction (Before Building)
-- When the user supplies a screenshot, produce the **Visual Spec Table** defined in [ui-fidelity.md](../studkit/references/ui-fidelity.md): anchor zones, sizing ratios, exact hex colors, `UIGradient` stops/angles, `UICorner` radii, `UIStroke` thickness/colors, closest Roblox fonts/weights, padding, custom icon slots, and interactive/edge states (`hover`, `pressed`, `selected`, `disabled`, `empty`, `loading`, `error`, `overflow`).
+- **With an attached screenshot:** Produce the **Visual Spec Table** defined in [ui-fidelity.md](../studkit/references/ui-fidelity.md): anchor zones, sizing ratios, exact hex colors, `UIGradient` stops/angles, `UICorner` radii, `UIStroke` thickness/colors, closest Roblox fonts/weights, padding, custom icon slots, and interactive/edge states (`hover`, `pressed`, `selected`, `disabled`, `empty`, `loading`, `error`, `overflow`).
+- **Without an attached screenshot (adding to an existing game):** Capture **1** `screen_capture` of a representative existing button/modal in `StarterGui` and inspect its live `UICorner`/`UIStroke`/`UIGradient`/`FontFace`/9-slice/shadow properties (skip if already captured in this session) so the locked Visual Spec matches the game's real aesthetic instead of guessing.
 - Identify any artwork requiring `rbxassetid://` uploads up front instead of fabricating ugly placeholder geometry.
 - Warn if another developer's `Manifest` entry shows active `in_progress` work on the target screen or shared theme tokens.
 - Pause for user confirmation when `gate` is `align` or `checkpoint` (skip pause only when `gate=auto` or already approved in this turn).
